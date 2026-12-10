@@ -26,34 +26,60 @@ import {
 
 describe( 'conversionInsightsEndpoint', () => {
 	it( 'matches a request to the conversion-insights datapoint', () => {
-		const url = 'https://example.com/wp-json/google-site-kit/v1/modules/analytics-4/data/conversion-insights';
-		expect( conversionInsightsEndpoint ).toEqual(
-			expect.objectContaining( {
-				test: expect.any( Function ),
-			} )
-		);
-		expect( conversionInsightsEndpoint.test( url ) ).toBe( true );
+		expect(
+			conversionInsightsEndpoint.test(
+				'https://example.com/wp-json/google-site-kit/v1/modules/analytics-4/data/conversion-insights'
+			)
+		).toBe( true );
 	} );
 
 	it( 'matches a request to the conversion-insights datapoint with a query string', () => {
-		const url = 'https://example.com/wp-json/google-site-kit/v1/modules/analytics-4/data/conversion-insights?goalType=lead';
-		expect( conversionInsightsEndpoint.test( url ) ).toBe( true );
+		expect(
+			conversionInsightsEndpoint.test(
+				'https://example.com/wp-json/google-site-kit/v1/modules/analytics-4/data/conversion-insights?goalType=lead'
+			)
+		).toBe( true );
 	} );
 
 	it( 'does not match a request to the conversion-insights-feedback datapoint', () => {
-		const url = 'https://example.com/wp-json/google-site-kit/v1/modules/analytics-4/data/conversion-insights-feedback';
-		expect( conversionInsightsEndpoint.test( url ) ).toBe( false );
+		expect(
+			conversionInsightsEndpoint.test(
+				'https://example.com/wp-json/google-site-kit/v1/modules/analytics-4/data/conversion-insights-feedback'
+			)
+		).toBe( false );
+	} );
+
+	it( 'does not match a request to the conversion-insights-feedback datapoint with a query string', () => {
+		expect(
+			conversionInsightsEndpoint.test(
+				'https://example.com/wp-json/google-site-kit/v1/modules/analytics-4/data/conversion-insights-feedback?goalType=lead'
+			)
+		).toBe( false );
 	} );
 } );
 
 describe( 'conversionInsightsFeedbackEndpoint', () => {
 	it( 'matches a request to the conversion-insights-feedback datapoint', () => {
-		const url = 'https://example.com/wp-json/google-site-kit/v1/modules/analytics-4/data/conversion-insights-feedback';
-		expect( conversionInsightsFeedbackEndpoint.test( url ) ).toBe( true );
+		expect(
+			conversionInsightsFeedbackEndpoint.test(
+				'https://example.com/wp-json/google-site-kit/v1/modules/analytics-4/data/conversion-insights-feedback'
+			)
+		).toBe( true );
 	} );
 
 	it( 'does not match a request to the conversion-insights datapoint', () => {
-		const url = 'https://example.com/wp-json/google-site-kit/v1/modules/analytics-4/data/conversion-insights';
-		expect( conversionInsightsFeedbackEndpoint.test( url ) ).toBe( false );
+		expect(
+			conversionInsightsFeedbackEndpoint.test(
+				'https://example.com/wp-json/google-site-kit/v1/modules/analytics-4/data/conversion-insights'
+			)
+		).toBe( false );
+	} );
+
+	it( 'does not match a request to the conversion-insights datapoint with a query string', () => {
+		expect(
+			conversionInsightsFeedbackEndpoint.test(
+				'https://example.com/wp-json/google-site-kit/v1/modules/analytics-4/data/conversion-insights?goalType=lead'
+			)
+		).toBe( false );
 	} );
 } );
