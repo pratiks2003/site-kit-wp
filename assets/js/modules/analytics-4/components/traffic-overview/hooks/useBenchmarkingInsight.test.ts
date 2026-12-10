@@ -58,7 +58,7 @@ describe( 'useBenchmarkingInsight', () => {
 		'^/google-site-kit/v1/modules/analytics-4/data/benchmarking-data'
 	);
 	const insightEndpoint = new RegExp(
-		'^/google-site-kit/v1/modules/analytics-4/data/benchmarking-insight'
+		'^/google-site-kit/v1/modules/analytics-4/data/benchmarking-insight(\\?|$)'
 	);
 
 	const internalServerError = {
